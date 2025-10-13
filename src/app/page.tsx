@@ -1,17 +1,17 @@
-import Image from "next/image";
+import { Form } from "@public/components/Form";
 import styles from "./page.module.css";
-import { CustomInput } from "@components/CustomInput";
 
 export default function Home() {
+  const onSubmut = (formData: FormData) => {
+    console.log(formData)
+
+  }
   return (
     <div className={styles.page}>
       <h1>Your form with db connection</h1>
       <main className={styles.main}>
-        <form  className={styles.forn} action="POST">
-          <CustomInput value="name"/>
-        </form>
+      <Form/>
       </main>
-
     </div>
   );
 }
