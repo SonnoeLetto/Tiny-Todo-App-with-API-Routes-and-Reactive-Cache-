@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@public/*": ["./src/*"]
+      "@public/*": ["./src/*"],
+      "@components/*": ["./src/components/*"],
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
