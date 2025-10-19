@@ -2,13 +2,15 @@
 import { CustomInput } from "@components/CustomInput";
 import './styles.scss';
 import { FormEvent, useState } from "react";
+import { globalCache } from "@public/state/cache";
+import { ToDo } from "@public/types/todoList";
 
 export const Form = () => {
     const [value, setValue] = useState('');
 
-    const onSubmut = async(e: FormEvent<HTMLFormElement>) => { 
+    const onSubmit = async(e: FormEvent<HTMLFormElement>) => { 
         e.preventDefault();
-        if (value.length < 0) {
+        if (value.trim().length === 0) {
             console.log('Empty')
             return;
         };
@@ -19,14 +21,17 @@ export const Form = () => {
             body: JSON.stringify({ title: value }),
         })
 
-        const data = await res.json();
-        console.log('Created todo:', data )
+        const newTodo : ToDo = await res.json();
+        console.log('Created todo:', newTodo )
+
+        const currentTodos = globalCache.get<ToDo[]>("todos") ?? [];
+        globalCache.set("todos", [...currentTodos, newTodo]);
 
         setValue('');
       }
 
     return (        
-        <form  className='form' action="POST"  onSubmit={onSubmut}>
+        <form  className='form' action="POST"  onSubmit={onSubmit}>
             <CustomInput text='Text' onChange={(e) => setValue(e.target.value)} value={value}/>
             <button type="submit">Send</button>
         </form>

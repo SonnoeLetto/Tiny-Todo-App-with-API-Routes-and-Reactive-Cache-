@@ -2,7 +2,11 @@ import { prisma } from "@public/lib/prisma"
 import { NextResponse } from "next/server";
 
 export async function GET() {
-    const todos = await prisma.todo.findMany()
+    const todos = await prisma.todo.findMany({
+      orderBy: {
+        createdAt: 'desc',
+      },
+    })
     return NextResponse.json(todos)
 }
 
